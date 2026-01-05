@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Klauenpflege</title>
+  <meta name="theme-color" content="#6b8e00" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <style>
+    :root{
+      --green:#6b8e00; --green2:#7fa700; --bg:#f4f6f8; --card:#ffffff;
+      --text:#1b1f24; --muted:#5b6470; --line:#e5e9ef; --shadow:0 6px 16px rgba(0,0,0,.10);
+      --radius:14px; --tap:56px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    header{position:sticky;top:0;z-index:50;background:var(--green);color:#fff;padding:14px 14px 12px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+    header .row{display:flex;align-items:center;gap:10px}
+    header .title{font-weight:900;font-size:20px;letter-spacing:.2px}
+    header .sub{font-size:12px;opacity:.92}
+    header .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+    .iconbtn{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.20);user-select:none}
+    .iconbtn:active{transform:scale(.99)}
+    main{padding:14px;padding-bottom:100px;max-width:980px;margin:0 auto}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .card h2{margin:0;padding:12px 14px;font-size:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+    .card .content{padding:12px 14px}
+    label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}
+    input,textarea{width:100%;min-height:var(--tap);border-radius:12px;border:1px solid var(--line);padding:12px;font-size:18px;background:#fff;outline:none}
+    textarea{min-height:92px}
+    .btn{min-height:var(--tap);border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;user-select:none}
+    .btn:active{transform:scale(.99)}
+    .btn.primary{background:linear-gradient(180deg,var(--green2),var(--green));border-color:rgba(0,0,0,.08);color:#fff}
+    .btn.warn{border-color:#ffd9a5;background:#fff8ed}
+    .btn.disabled{opacity:.45;pointer-events:none}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .chips{display:flex;gap:10px;flex-wrap:wrap}
+    .chip{padding:10px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:800;user-select:none;min-height:44px;display:flex;align-items:center;gap:8px}
+    .chip.selected{border-color:rgba(107,142,0,.55);box-shadow:0 0 0 3px rgba(107,142,0,.12) inset}
+    .chip.disabled{opacity:.45;pointer-events:none}
+    .list{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    .item{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line);user-select:none}
+    .item:last-child{border-bottom:none}
+    .avatar{width:44px;height:44px;border-radius:999px;background:#f1f3f5;display:grid;place-items:center;font-weight:900;border:1px solid var(--line)}
+    .meta{flex:1 1 auto;min-width:0}
+    .meta .top{display:flex;gap:10px;align-items:baseline}
+    .meta .name{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .meta .sub{font-size:12px;color:var(--muted);margin-top:3px}
+    .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+    .badge{font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+    .badge.good{border-color:#bfe6c6;background:#f0fbf2;color:#1d6a2e}
+    .badge.todo{border-color:#d8e8ff;background:#f2f7ff;color:#1b4d99}
+    .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+    .search{flex:1 1 auto}
+    .small{min-height:44px;font-size:15px;font-weight:800;border-radius:12px}
+    .small.bigplus{min-height:56px;font-size:18px}
+    .kachelgrid{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:720px){.kachelgrid{grid-template-columns:1fr 1fr}}
+    .kachel{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;user-select:none;min-height:74px;background:#fff}
+    .kachel .img{width:64px;height:44px;border-radius:12px;background:#f1f3f5;border:1px solid var(--line);display:grid;place-items:center;font-weight:900;color:#333;flex:0 0 auto;overflow:hidden}
+    .kachel .txt{flex:1 1 auto}
+    .kachel .txt .t{font-weight:900}
+    .kachel .txt .s{font-size:12px;color:var(--muted);margin-top:2px}
+    .kachel .check{width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;color:#fff;background:#fff}
+    .kachel.selected{border-color:rgba(107,142,0,.45);box-shadow:0 0 0 3px rgba(107,142,0,.10) inset}
+    .kachel.selected .check{background:var(--green);border-color:var(--green)}
+    .hint{font-size:12px;color:var(--muted);line-height:1.35}
+    .fabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(244,246,248,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+    .fabgrid{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .hide{display:none!important}
+    .hoofwrap{border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff;display:grid;gap:10px}
+    .hoofnav{display:flex;gap:10px;align-items:center;justify-content:space-between}
+    .hoofnav .tab{flex:1 1 auto;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:900;border-radius:12px;border:1px solid var(--line);background:#fff;user-select:none}
+    .hoofnav .tab.selected{background:#eef6db;border-color:rgba(107,142,0,.35)}
+    .hoofsvg{width:100%;max-width:520px;margin:0 auto;display:block}
+    .hoofpart{cursor:pointer}
+    .hoofpart.selected{filter:drop-shadow(0 0 2px rgba(107,142,0,.65))}
+    .entrygrid{display:grid;grid-template-columns:1fr;gap:10px;align-items:flex-start}
+    @media(min-width:820px){.entrygrid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);}}
+    .minihooves{border:1px solid var(--line);border-radius:16px;padding:8px 10px;background:#fff}
+    .minihooves h3{margin:0 0 6px;font-size:13px}
+    .minirow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .minibox{border-radius:10px;border:1px solid var(--line);padding:6px 8px;font-size:11px;display:flex;flex-direction:column;gap:3px}
+    .minibox span{display:block}
+    .minibox .mhoof{font-weight:900}
+    .minibox.good{background:#f0fbf2;border-color:#bfe6c6}
+    .minibox.bad{background:#fff3f0;border-color:#ffb8a1}
+    .modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;padding:16px}
+    .modal .box{width:min(680px,100%);background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.25);overflow:hidden}
+    .modal .box .head{background:var(--green);color:#fff;padding:12px 14px;font-weight:900;display:flex;align-items:center;justify-content:space-between}
+    .modal .box .body{padding:14px}
+    .modal .box .foot{padding:12px 14px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+  </style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div>
+      <div class="title" id="hdrTitle">Klauenpflege</div>
+      <div class="sub" id="hdrSub">Betrieb → Herde → Kuh → Klaue → Befund</div>
+    </div>
+    <div class="right">
+      <div class="iconbtn" id="btnHome" title="Start">⌂</div>
+      <div class="iconbtn" id="btnMenu" title="Menü">⋮</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="screenStart">
+    <h2>Startmenü</h2>
+    <div class="content">
+      <div class="kachelgrid">
+        <div class="kachel" id="goDoc">
+          <div class="img">🐄</div>
+          <div class="txt">
+            <div class="t">Klauenpflege dokumentieren</div>
+            <div class="s">Betrieb → Herde → Kuh → Befund</div>
+          </div>
+          <div class="check">›</div>
+        </div>
+        <div class="kachel" id="goReports">
+          <div class="img">📊</div>
+          <div class="txt">
+            <div class="t">Auswertungen</div>
+            <div class="s">Grafiken / Bericht / PDF</div>
+          </div>
+          <div class="check">›</div>
+        </div>
+        <div class="kachel" id="goArchive">
+          <div class="img">🗂️</div>
+          <div class="txt">
+            <div class="t">Berichte Ablage</div>
+            <div class="s">Fertige PDF-Berichte je Betrieb</div>
+          </div>
+          <div class="check">›</div>
+        </div>
+        <div class="kachel" id="goSettings">
+          <div class="img">⚙️</div>
+          <div class="txt">
+            <div class="t">Einstellungen</div>
+            <div class="s">Betriebe, Import, Backup</div>
+          </div>
+          <div class="check">›</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="screenFarm" style="display:none">
+    <h2>Betrieb auswählen</h2>
+    <div class="content">
+      <div class="btn small" id="backFarm">← Zurück</div>
+      <div style="height:8px"></div>
+      <div class="toolbar">
+        <input class="search" id="farmSearch" placeholder="Betrieb suchen…" />
+        <div class="btn small" id="btnAddFarm">+ Betrieb</div>
+      </div>
+      <div class="list" id="farmList"></div>
+      <div class="hint" style="margin-top:10px">Luxemburg: Betriebsnummer 6-stellig. Rechnungs- &amp; E‑Mail-Adresse werden beim Anlegen hinterlegt.</div>
+    </div>
+  </section>
+
+  <section class="card" id="screenHerd" style="display:none">
+    <h2>Herde auswählen</h2>
+    <div class="content">
+      <div class="btn small" id="backHerd">← Zurück</div>
+      <div style="height:8px"></div>
+      <div class="chips" id="herdChips">
+        <div class="chip" data-herd="Laktierende">🥛 Laktierende</div>
+        <div class="chip" data-herd="Trockensteher">🌙 Trockensteher</div>
+        <div class="chip" data-herd="Rinder">🐮 Rinder</div>
+        <div class="chip" data-herd="Mastrinder">🥩 Mastrinder</div>
+      </div>
+      <div style="height:12px"></div>
+      <label>Datum</label>
+      <input id="visitDate" type="date" />
+      <label>Klauenpfleger (optional)</label>
+      <input id="trimmer" placeholder="Name" />
+      <div style="height:12px"></div>
+      <div class="btn primary" id="btnToCows">Weiter zur Kuhliste</div>
+    </div>
+  </section>
+
+  <section class="card" id="screenCows" style="display:none">
+    <h2>
+      <span>Kuhliste</span>
+      <span class="badge todo" id="todoBadge">0 offen</span>
+    </h2>
+    <div class="content">
+      <div class="btn small" id="backCows">← Zurück</div>
+      <div style="height:8px"></div>
+      <div class="toolbar">
+        <input class="search" id="cowSearch" placeholder="Stallnr / Name / Ohrmarke …" />
+        <div class="btn small bigplus" id="btnAddCow">+ Kuh</div>
+      </div>
+      <div class="row2">
+        <div class="btn small" id="btnImportCSV">Import CSV</div>
+        <div class="btn small warn" id="btnScanTag">Foto → Ohrmarke</div>
+      </div>
+      <input id="fileCSV" type="file" accept=".csv,text/csv" style="display:none" />
+      <input id="filePhoto" type="file" accept="image/*" capture="environment" style="display:none" />
+      <div class="hint" style="margin-top:10px">
+        CSV: Spalten tiernummer/nummer, name (optional), ohrmarke/tag (optional). Trennzeichen ; oder ,.<br>
+        Foto-OCR (Beta): Nummer wird vorgeschlagen → du bestätigst.
+      </div>
+      <div style="height:12px"></div>
+      <div class="list" id="cowList"></div>
+    </div>
+  </section>
+
+  <section class="card" id="screenEntry" style="display:none">
+    <h2>
+      <span id="cowTitle">Klauenpflege erfassen</span>
+      <span class="badge" id="cowMeta">—</span>
+    </h2>
+    <div class="content">
+      <div class="btn small" id="backEntry">← Zurück</div>
+      <div style="height:8px"></div>
+      <div class="row2">
+        <div>
+          <label>Lahmheit</label>
+          <div class="row2">
+            <div class="btn small" id="lamYes">JA</div>
+            <div class="btn small" id="lamNo">NEIN</div>
+          </div>
+        </div>
+        <div>
+          <label>Ohne Befund (aktueller Fuß gesund)</label>
+          <div class="btn small" id="btnHealthy">✔️ gesund</div>
+          <div class="hint" style="margin-top:6px">Nur möglich, wenn für diesen Fuß keine Befunde gesetzt sind.</div>
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div class="entrygrid">
+        <div class="minihooves">
+          <h3>Letzte Behandlung</h3>
+          <div class="minirow" id="prevHooves"></div>
+          <div class="hint" style="margin-top:6px">Ampel je Fuß: grün = ohne Befund, orange = mit Befund (letzter Termin).</div>
+        </div>
+
+        <div class="hoofwrap">
+          <div class="hoofnav" id="hoofNav">
+            <div class="tab" data-hoof="VL">VL</div>
+            <div class="tab" data-hoof="VR">VR</div>
+            <div class="tab" data-hoof="HL">HL</div>
+            <div class="tab" data-hoof="HR">HR</div>
+          </div>
+
+          <svg class="hoofsvg" viewBox="0 0 500 520" aria-label="Klaue">
+            <path d="M250 50 C220 70 208 105 208 135 C208 165 227 190 250 190 C273 190 292 165 292 135 C292 105 280 70 250 50Z" fill="#fff" stroke="#111" stroke-width="6"/>
+            <path d="M135 235 C80 270 65 345 90 410 C115 470 195 500 235 468 C248 458 255 445 258 432 C265 400 260 340 252 295 C244 255 205 225 135 235Z" fill="#fff" stroke="#111" stroke-width="6"/>
+            <path d="M365 235 C420 270 435 345 410 410 C385 470 305 500 265 468 C252 458 245 445 242 432 C235 400 240 340 248 295 C256 255 295 225 365 235Z" fill="#fff" stroke="#111" stroke-width="6"/>
+            <path d="M250 235 C230 280 230 335 250 420 C270 335 270 280 250 235Z" fill="#fff" stroke="#111" stroke-width="6"/>
+            <path id="partZK" class="hoofpart" d="M190 190 C220 175 280 175 310 190 C330 255 325 335 250 435 C175 335 170 255 190 190Z" fill="rgba(107,142,0,.10)" />
+            <path id="partIK" class="hoofpart" d="M110 245 C80 285 80 355 105 408 C130 460 195 485 230 452 C245 438 248 405 242 330 C236 268 182 235 110 245Z" fill="rgba(107,142,0,.10)" />
+            <path id="partAK" class="hoofpart" d="M390 245 C420 285 420 355 395 408 C370 460 305 485 270 452 C255 438 252 405 258 330 C264 268 318 235 390 245Z" fill="rgba(107,142,0,.10)" />
+            <text x="250" y="265" text-anchor="middle" font-size="54" font-weight="900">ZK</text>
+            <text x="165" y="360" text-anchor="middle" font-size="46" font-weight="900">IK</text>
+            <text x="335" y="360" text-anchor="middle" font-size="46" font-weight="900">AK</text>
+          </svg>
+
+          <div class="chips" style="justify-content:center">
+            <div class="chip" id="chipIK">IK</div>
+            <div class="chip selected" id="chipZK">ZK</div>
+            <div class="chip" id="chipAK">AK</div>
+          </div>
+
+          <div class="row2">
+            <div class="btn small" id="btnWholeFoot">ganzer Fuß</div>
+            <div class="btn small" id="btnPickTreat">Behandlung wählen</div>
+          </div>
+          <div class="hint">„ganzer Fuß“ deaktiviert IK/ZK/AK. Befunde wählst du direkt über die Klaue (IK/ZK/AK).</div>
+          <div class="hint" id="treatSummary" style="margin-top:4px"></div>
+        </div>
+      </div>
+
+      <label>Notiz (optional)</label>
+      <textarea id="note" placeholder="z.B. Besonderheiten, Tierarzt, Bemerkungen …"></textarea>
+    </div>
+  </section>
+
+  <section class="card" id="screenReports" style="display:none">
+    <h2>Auswertungen</h2>
+    <div class="content">
+      <div class="btn small" id="backReports">← Zurück</div>
+      <div style="height:8px"></div>
+      <div class="row2">
+        <div>
+          <label>Zeitraum Start</label>
+          <input id="fromDate" type="date" />
+        </div>
+        <div>
+          <label>Zeitraum Ende</label>
+          <input id="toDate" type="date" />
+        </div>
+      </div>
+      <div style="height:12px"></div>
+      <div class="row2">
+        <div class="btn small" id="btnExportCSV">CSV Export</div>
+        <div class="btn small primary" id="btnExportPDF">PDF Bericht</div>
+      </div>
+      <div style="height:8px"></div>
+      <div class="btn small" id="btnInvoicePDF">PDF Rechnung</div>
+      <div style="height:12px"></div>
+      <canvas id="chartDonut" height="200"></canvas>
+      <div style="height:12px"></div>
+      <canvas id="chartBar" height="220"></canvas>
+      <div style="height:12px"></div>
+      <div class="card" style="border-color:#ffd9a5;background:#fff8ed">
+        <div class="content">
+          <div style="font-weight:900">🧠 Handlungsempfehlung</div>
+          <div id="recText" class="hint" style="margin-top:8px;white-space:pre-line;font-size:13px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="screenSettings" style="display:none">
+    <h2>Einstellungen</h2>
+    <div class="content">
+      <div class="btn small" id="backSettings">← Zurück</div>
+      <div style="height:8px"></div>
+      <div class="row2">
+        <div class="btn small" id="btnBackup">Backup (JSON)</div>
+        <div class="btn small" id="btnRestore">Restore (JSON)</div>
+      </div>
+      <input id="fileJSON" type="file" accept="application/json" style="display:none" />
+      <div style="height:12px"></div>
+      <div class="btn small warn" id="btnWipe">Alle Daten löschen</div>
+      <div class="hint" style="margin-top:10px">
+        Achtung: App arbeitet lokal „nur für dich“. Für paralleles Arbeiten mit Handy + Tablet brauchst du manuelles Backup/Import (z.B. JSON/CSV).
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="screenArchive" style="display:none">
+    <h2>Berichte Ablage</h2>
+    <div class="content">
+      <div class="btn small" id="backArchive">← Zurück</div>
+      <div style="height:8px"></div>
+      <div class="list" id="reportList"></div>
+      <div class="hint" style="margin-top:8px">
+        Hier werden erstellte PDF‑Berichte gelistet. Der eigentliche PDF‑Download liegt im Download‑Ordner des Geräts.
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="fabbar" id="fabbar">
+  <div class="fabgrid">
+    <div class="btn small" id="btnBackCow">← Vorherige Kuh</div>
+    <div class="btn small" id="btnSave">Speichern</div>
+    <div class="btn small primary" id="btnSaveList">Speichern &amp; Liste</div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <div class="head">
+      <div id="modalTitle">—</div>
+      <div class="iconbtn" id="modalClose">✕</div>
+    </div>
+    <div class="body" id="modalBody"></div>
+    <div class="foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
